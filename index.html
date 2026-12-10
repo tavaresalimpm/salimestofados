@@ -210,6 +210,7 @@ footer b{color:#cfe3f5}
         <li><span>Sofá retrátil/reclinável 4 lugares</span><b>R$ 540</b></li>
         <li><span>Sofá retrátil/reclinável 5 lugares</span><b>R$ 650</b></li>
         <li><span>Poltrona</span><b>R$ 150</b></li>
+        <li><span>Pufe pequeno (unidade, na mesma visita do sofá)</span><b>R$ 90</b></li>
         <li><span>Cadeira estofada</span><b>R$ 70</b></li>
         <li><span>Colchão solteiro</span><b>R$ 250</b></li>
         <li><span>Colchão casal</span><b>R$ 320</b></li>
@@ -230,6 +231,7 @@ footer b{color:#cfe3f5}
         <li><span>Sofá retrátil/reclinável 4 lugares</span><b>R$ 700</b></li>
         <li><span>Sofá retrátil/reclinável 5 lugares</span><b>R$ 850</b></li>
         <li><span>Poltrona</span><b>R$ 220</b></li>
+        <li><span>Pufe pequeno (unidade, na mesma visita do sofá)</span><b>R$ 140</b></li>
         <li><span>Cadeira estofada</span><b>R$ 110</b></li>
         <li><span>Colchão solteiro</span><b>R$ 370</b></li>
         <li><span>Colchão casal</span><b>R$ 490</b></li>
@@ -319,15 +321,15 @@ const WHATSAPP = "5531993027924"; // número com DDI (55) e DDD (31)
 const grupos = [
   {t:"Limpeza", items:[
     {n:"Sofá 2 lugares",p:180},{n:"Sofá 3 lugares",p:230},{n:"Sofá 4 lugares",p:280},{n:"Sofá 5 lugares",p:330},{n:"Sofá retrátil/reclinável 2 lugares",p:240},{n:"Sofá retrátil/reclinável 3 lugares",p:290},{n:"Sofá retrátil/reclinável 4 lugares",p:340},{n:"Sofá retrátil/reclinável 5 lugares",p:420},{n:"Poltrona",p:100},
-    {n:"Cadeira estofada",p:50},{n:"Colchão solteiro",p:170},{n:"Colchão casal",p:240},
+    {n:"Pufe pequeno",p:60,note:"Por unidade, na mesma visita do sofá. Pufe grande ou avulso: sob orçamento."},{n:"Cadeira estofada",p:50},{n:"Colchão solteiro",p:170},{n:"Colchão casal",p:240},
     {n:"Tapete (por m²)",p:45},{n:"Bancos de carro (completo)",p:220}]},
   {t:"Impermeabilização", note:"Aplicada sobre o estofado limpo e seco. Valor mínimo de R$ 250 por atendimento.", items:[
     {n:"Sofá 2 lugares",p:300},{n:"Sofá 3 lugares",p:360},{n:"Sofá 4 lugares",p:480},{n:"Sofá 5 lugares",p:590},{n:"Sofá retrátil/reclinável 2 lugares",p:360},{n:"Sofá retrátil/reclinável 3 lugares",p:420},{n:"Sofá retrátil/reclinável 4 lugares",p:540},{n:"Sofá retrátil/reclinável 5 lugares",p:650},{n:"Poltrona",p:150},
-    {n:"Cadeira estofada",p:70},{n:"Colchão solteiro",p:250},{n:"Colchão casal",p:320},
+    {n:"Pufe pequeno",p:90,note:"Por unidade, na mesma visita do sofá. Pufe grande ou avulso: sob orçamento."},{n:"Cadeira estofada",p:70},{n:"Colchão solteiro",p:250},{n:"Colchão casal",p:320},
     {n:"Tapete (por m²)",p:60},{n:"Bancos de carro (completo)",p:450}]},
   {t:"Limpeza + impermeabilização", note:"Combo feito no mesmo dia, já com desconto.", items:[
     {n:"Sofá 2 lugares",p:420},{n:"Sofá 3 lugares",p:520},{n:"Sofá 4 lugares",p:640},{n:"Sofá 5 lugares",p:770},{n:"Sofá retrátil/reclinável 2 lugares",p:480},{n:"Sofá retrátil/reclinável 3 lugares",p:590},{n:"Sofá retrátil/reclinável 4 lugares",p:700},{n:"Sofá retrátil/reclinável 5 lugares",p:850},{n:"Poltrona",p:220},
-    {n:"Cadeira estofada",p:110},{n:"Colchão solteiro",p:370},{n:"Colchão casal",p:490},
+    {n:"Pufe pequeno",p:140,note:"Por unidade, na mesma visita do sofá. Pufe grande ou avulso: sob orçamento."},{n:"Cadeira estofada",p:110},{n:"Colchão solteiro",p:370},{n:"Colchão casal",p:490},
     {n:"Tapete (por m²)",p:90},{n:"Bancos de carro (completo)",p:590}]}
 ];
 const flat = [];
@@ -340,7 +342,7 @@ function render(){
     html+=`<div class="grupo">${g.t}${g.note?`<small>${g.note}</small>`:""}</div>`;
     g.items.forEach(it=>{
       const i=idx++;
-      html+=`<div class="item"><div>${it.n}<small>${brl(it.p)}</small></div>
+      html+=`<div class="item"><div>${it.n}<small>${brl(it.p)}${it.note?` · ${it.note}`:""}</small></div>
      <div class="qty"><button onclick="mudar(${i},-1)" aria-label="Diminuir">−</button><span>${q[i]}</span><button onclick="mudar(${i},1)" aria-label="Aumentar">+</button></div></div>`;
     });
   });
